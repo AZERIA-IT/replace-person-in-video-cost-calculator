@@ -1,7 +1,7 @@
 {
   "name": "replace-person-in-video-cost-calculator",
   "version": "1.0.0",
-  "description": "How much does it cost to replace a person in a video with AI? Prices of 13 tools, cheapest first.",
+  "description": "How much does it cost to replace a person in a video with AI? Prices of 12 tools, cheapest first.",
   "license": "MIT",
   "private": true,
   "main": "calculator.js",

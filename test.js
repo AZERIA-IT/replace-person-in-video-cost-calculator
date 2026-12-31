@@ -22,6 +22,13 @@ test('gives the examples the tools publish themselves', () => {
   // Revid: "A 10-second clip on Base is 150 credits, about $2.93 on the Growth plan"
   assert.equal(quote('revid', { seconds: 10 }).credits, 150);
   assert.equal(quote('revid', { seconds: 10 }).clip_usd, 2.93);
+  // Viggle's website, from its own tests: "Money Fan (0:15) 6 credits", "Gentleman 1min56s, lead and four co-stars 116 credits"
+  assert.equal(quote('viggle-remake-web', { seconds: 15 }).credits, 6);
+  assert.equal(quote('viggle-remake-web', { seconds: 116, people: 5 }).credits, 116);
+  // Pruna: "720p 0.03$ per second of output video"
+  assert.equal(quote('pruna', { seconds: 10 }).clip_usd, 0.3);
+  // Pruna: "a 10 second video costs [...] $1.00 at 768p" with P-Video-2-Pro-Replace, the one that states a longest clip
+  assert.equal(quote('pruna', { seconds: 10, oneRun: true }).clip_usd, 1);
   // Viggle: "An 8.3-second driving video reserves 9 seconds: 18 credits ($0.18) with lite"
   assert.equal(quote('viggle-remake-api', { seconds: 8.3 }).clip_usd, 0.18);
   // Artificial Studio: "A 10-second swap with PixVerse costs 80 credits"
@@ -97,6 +104,22 @@ test('puts the cheapest first, whoever it is', () => {
   assert.ok(!/twistavo/i.test(code), 'the calculator knows no tool by name');
 });
 
+test('a mode sold only by API is not offered on a website', () => {
+  assert.equal(quote('magic-hour', { seconds: 60, oneRun: true }).mode, 'Wan Animate, by API');
+  assert.equal(quote('magic-hour', { seconds: 60, oneRun: true }).clip_usd, 9.12);
+  assert.equal(quote('magic-hour', { seconds: 60, oneRun: true, website: true }), undefined);
+  assert.equal(quote('magic-hour', { seconds: 60, website: true }).parts, 2);
+});
+
+test('the README gives each tool its own maximum, not that of its cheapest mode', () => {
+  const line = (name) => outputs()['README.md'].split('\n').find((l) => l.startsWith(`| [${name}]`)).split(' | ');
+  assert.deepEqual(line('Viggle (website)').slice(-2), ['300 s', '8 |']);
+  assert.deepEqual(line('eroq').slice(-2), ['10 s, or 60 s from a link', '4 |']);
+  assert.deepEqual(line('Pruna (API)').slice(-2), ['120 s', '3 |']);
+  assert.deepEqual(line('Magic Hour').slice(-2), ['60 s', '3 |']);
+  assert.deepEqual(line('Artificial Studio').slice(-2), ['30 s', '4 |']);
+});
+
 test('says why a tool is left out, and forgets none', () => {
   const { quotes, left_out } = compare(prices.tools, { people: 4, seconds: 60, resolution: 1080, once: true });
   assert.equal(quotes.length + left_out.length, prices.tools.length);
@@ -130,6 +153,7 @@ test('every tool has a rate, a proof, an official address and a date', () => {
 test('README.md, index.html and prices.js match prices.json', () => {
   for (const [file, text] of Object.entries(outputs())) {
     assert.equal(fs.readFileSync(path.join(__dirname, file), 'utf8'), text, `${file} is out of date, run: node build.js`);
+    assert.doesNotMatch(text, /<!-- (\w+) -->\s*<!-- \/\1 -->/, `${file} has an empty block`);
   }
 });
 

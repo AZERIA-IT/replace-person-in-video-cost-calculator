@@ -64,6 +64,7 @@
     if (tool.replaces === 'face' && !ask.face) return { reason: 'changes the face only' };
     if (tool.use === 'api' && ask.website) return { reason: 'sold as an API, for developers' };
     const filters = [
+      [(r) => !(ask.website && r.api), 'sold as an API, for developers'],
       [(r) => r.max_people >= ask.people, `takes fewer than ${ask.people} people at a published price`],
       [(r) => (r.resolution === null ? ask.resolution <= 720 : r.resolution >= ask.resolution), `publishes no rate at ${ask.resolution}p`],
       [(r) => !ask.oneRun || (r.max_seconds || 0) >= ask.seconds, `does not state ${ask.seconds} seconds in one run`],

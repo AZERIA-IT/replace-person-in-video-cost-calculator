@@ -29,10 +29,15 @@ function said(q) {
 }
 const label = (q) => said(q) + (q.id === US ? ' (ours)' : '');
 
-function clip(rate) {
-  if (!rate.max_seconds) return 'not stated';
-  return `${rate.min_seconds} to ${rate.max_seconds} s`;
+// What a tool can do in any of its modes, even when the cheapest one does less.
+function longest(tool) {
+  const seconds = Math.max(...tool.rates.map((r) => r.max_seconds || 0));
+  return tool.stated_length || (seconds ? `${seconds} s` : 'not stated');
 }
+const most = (tool) => Math.max(tool.stated_people || 0, ...tool.rates.map((r) => r.max_people));
+// The cheapest website that prints its rate. An estimate is said next to it, not put first.
+const printed = (quotes) => quotes.find((q) => !q.estimate);
+const guessed = (quotes) => quotes.find((q) => q.estimate && q.clip_usd <= printed(quotes).clip_usd);
 
 // The rate used for ten seconds and one person, with the tool it belongs to.
 function basic(q) {
@@ -52,12 +57,15 @@ const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((r) => 
 const blocks = {
   answer() {
     const all = ask({ seconds: 10 });
-    const site = ask({ seconds: 10, website: true })[0];
+    const sites = ask({ seconds: 10, website: true });
+    const site = printed(sites);
+    const guess = guessed(sites);
+    const also = guess ? `; ${maker(guess)}'s website prints no rate and comes to about ${usd(guess.clip_usd)} in its own tests` : '';
     const ours = all.find((q) => q.id === US);
     const cheaper = makers(all.filter((q) => q.clip_usd < ours.clip_usd)).size;
     const name = (q) => (byId.get(q.id).use === 'api' ? `${maker(q)}'s API, for developers` : maker(q));
     return (
-      `Replacing one whole person in a 10-second video with AI costs from **${usd(all[0].clip_usd)}** (${name(all[0])}) to **${usd(all.at(-1).clip_usd)}** (${name(all.at(-1))}) at about 720p; the cheapest website, with no code to write, is ${maker(site)} at **${usd(site.clip_usd)}**. ` +
+      `Replacing one whole person in a 10-second video with AI costs from **${usd(all[0].clip_usd)}** (${name(all[0])}) to **${usd(all.at(-1).clip_usd)}** (${name(all.at(-1))}) at about 720p. On a website, with no code to write, the cheapest printed rate is that of ${maker(site)}, **${usd(site.clip_usd)}**${also}. ` +
       `[Twistavo](https://twistavo.com) publishes this free calculator and is one of the ${makers(all).size} tools it compares: 10 seconds cost **${usd(ours.clip_usd)}** on Twistavo, and ${cheaper} of the ${makers(all).size - 1} others are cheaper. ` +
       `Every price was read on the tool's own pages on ${longDate}.`
     );
@@ -72,11 +80,11 @@ const blocks = {
         `[${label(q)}](${rateSource(q.id)})`,
         ...columns.map((c) => cell(c.get(q.id))),
         q.estimate ? `~${unit}` : unit,
-        clip(rate),
-        q.estimate ? `${rate.max_people} or more` : rate.max_people > 1 ? `1 to ${rate.max_people}` : '1',
+        longest(byId.get(q.id)),
+        String(most(byId.get(q.id))),
       ];
     });
-    return `Each name links to the official page that gives the rate, read on ${longDate}.\n\n${table(['Tool', '10 s', '30 s', '60 s', '120 s', 'Rate per second', 'Clip', 'People'], rows)}`;
+    return `Each name links to the official page that gives the rate, read on ${longDate}.\n\n${table(['Tool', '10 s', '30 s', '60 s', '120 s', 'Rate per second', 'Longest clip', 'Most people'], rows)}`;
   },
 
   notes() {
@@ -87,6 +95,21 @@ const blocks = {
     return `<ul class="small">\n${ask({ seconds: 10, face: true }).map((q) => `<li>${short(q.id)}: ${byId.get(q.id).note}</li>`).join('\n')}\n</ul>`;
   },
 
+  // The smallest purchases that hold ten seconds, ours included at its real rank.
+  lowest() {
+    const up = (quotes) => quotes.filter((q) => q.purchase).sort((a, b) => a.purchase_usd - b.purchase_usd);
+    const [least] = up(ask({ seconds: 10 }));
+    const once = up(ask({ seconds: 10, once: true }));
+    const ours = once.find((q) => q.id === US);
+    const rank = ours === once.at(-1) ? 'the highest' : `number ${once.indexOf(ours) + 1}`;
+    const whole = least.credits === byId.get(least.id).purchases.find((p) => p.name === least.purchase).credits;
+    return (
+      `Nothing, if you accept a watermark: Viggle's Mix replaces one person with free credits that come back every day; how many seconds they cover is not stated. ` +
+      `Of the tools in this table, the lowest first payment is ${plan(least.purchase_usd)} at ${label(least)}, but it is a monthly plan${whole ? ' and 10 seconds use all of it, so a second try costs more' : ''}. ` +
+      `The smallest single payment is ${plan(once[0].purchase_usd)} at ${maker(once[0])}, then ${plan(once[1].purchase_usd)} at ${maker(once[1])}. Ours is ${plan(ours.purchase_usd)}, ${rank} of the ${once.length} single payments.`
+    );
+  },
+
   first() {
     const rows = ask({ seconds: 10 })
       .filter((q) => q.purchase)
@@ -95,7 +118,7 @@ const blocks = {
         const tool = byId.get(q.id);
         const bought = tool.purchases.find((p) => p.name === q.purchase);
         const holds = Math.floor((bought.credits - (tool.credits_per_person || 0)) / basic(q).credits_per_second);
-        return [label(q), plan(q.purchase_usd), q.purchase_kind === 'month' ? 'monthly plan' : 'single payment', `${count(bought.credits)} credits, ${holds} s`, cell(q)];
+        return [label(q), plan(q.purchase_usd), q.purchase_kind === 'month' ? 'monthly plan' : 'single payment', `${count(bought.credits)} credits, ${q.estimate ? '~' : ''}${holds} s`, cell(q)];
       });
     return table(['Tool', 'First payment', 'Kind', 'What it holds', 'Share used by 10 s'], rows);
   },
@@ -103,19 +126,27 @@ const blocks = {
   dollars() {
     const sold = [...makers(ask({ seconds: 10 }))].length;
     const apis = prices.tools.filter((t) => t.use === 'api' && t.replaces === 'person');
-    const say = (t) => `${t.maker}'s API (${list(t.rates.map((r) => `${usd(r.usd_per_second)} ${r.mode.includes('p') && /^\d/.test(r.mode) ? 'at' : 'in'} ${r.mode}`))})`;
+    const say = (t) => {
+      const modes = [...new Set(t.rates.map((r) => r.mode))].map((mode) => t.rates.filter((r) => r.mode === mode));
+      const sizes = (rates) => `${list(rates.map((r) => `${usd(r.usd_per_second)} at ${r.resolution}p`))} with ${rates[0].mode}`;
+      const text = modes.some((rates) => rates.length > 1) ? modes.map(sizes).join('; ') : list(modes.map(([r]) => `${usd(r.usd_per_second)} in ${r.mode}`));
+      return `${t.maker}'s API (${text})`;
+    };
     return `All ${sold} tools above do. ${['No', 'One', 'Two', 'Three', 'Four'][apis.length]} print a price in dollars per second: ${list(apis.map(say))}. The others take credits, and a credit is not worth the same from one tool to the next.`;
   },
 
   cheapest() {
     const [api] = ask({ seconds: 10 }).filter((q) => byId.get(q.id).use === 'api');
-    const [site] = ask({ seconds: 10, website: true });
+    const sites = ask({ seconds: 10, website: true });
+    const site = printed(sites);
+    const guess = guessed(sites);
+    const also = guess ? ` ${maker(guess)}'s ${guess.mode} may cost a little less, but its website prints no rate.` : '';
     const [once] = ask({ seconds: 10, website: true, once: true });
     const buys = (q) => byId.get(q.id).purchases.find((p) => p.name === q.purchase);
     const holds = Math.floor(buys(once).credits / basic(once).credits_per_second);
     return [
       `- **If you can call an API:** ${maker(api)}, in ${api.mode} mode, at ${usd(perSecond(api))} a second.`,
-      `- **On a website:** ${maker(site)}, with ${site.mode}, at about $${perSecond(site).toFixed(3)} a second on its ${plan(site.purchase_usd)} monthly plan.`,
+      `- **On a website:** ${maker(site)}, with ${site.mode}, at about $${perSecond(site).toFixed(3)} a second on its ${plan(site.purchase_usd)} monthly plan.${also}`,
       `- **On a website, without a subscription:** ${maker(once)}, ${plan(once.purchase_usd)} once for ${count(buys(once).credits)} credits, about ${holds} seconds.`,
     ].join('\n');
   },
@@ -141,7 +172,8 @@ const blocks = {
   },
 
   onerun() {
-    const say = (seconds) => list(ask({ seconds, oneRun: true }).map((q) => `${said(q)} ${price(q)}${q.mode === 'agent' ? ' in agent mode' : ''}`));
+    const how = (q) => (q.mode === 'agent' ? ' in agent mode' : basic(q).api ? ' by its API' : '');
+    const say = (seconds) => list(ask({ seconds, oneRun: true }).map((q) => `${said(q)} ${price(q)}${how(q)}`));
     return `- 60 seconds in one run: ${say(60)}.\n- 120 seconds in one run: ${say(120)}.`;
   },
 
