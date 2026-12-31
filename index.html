@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does it cost to replace a person in a video with AI? Free calculator</title>
+<meta name="description" content="Type the length of your video and see what 13 AI person swap tools charge for it, cheapest first. Official prices, each with its source and date. Published by Twistavo, one of the tools compared.">
+<link rel="canonical" href="https://azeria-it.github.io/replace-person-in-video-cost-calculator/">
+<style>
+  :root { color-scheme: light dark; --ink: #16181d; --soft: #5b616e; --line: #d9dce3; --paper: #fff; --field: #f5f6f8; --link: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --soft: #a2a8b4; --line: #343841; --paper: #121317; --field: #1c1e24; --link: #8ab4ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+  h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; }
+  .lead { max-width: 46rem; }
+  a { color: var(--link); }
+  form { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: end; margin: 1.75rem 0 1.25rem; padding: 1.1rem; background: var(--field); border-radius: 10px; }
+  label { display: grid; gap: .3rem; font-weight: 600; }
+  input[type=number], select { width: 8.5rem; min-height: 2.75rem; padding: .4rem .6rem; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 7px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; width: 100%; margin: 0; padding: 0; border: 0; }
+  fieldset label { display: flex; align-items: center; gap: .5rem; min-height: 2rem; font-weight: 400; }
+  fieldset input { width: 1.1rem; height: 1.1rem; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+  th, td { padding: .6rem .75rem .6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-size: .88rem; font-weight: 600; }
+  td:nth-child(2) { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .small { color: var(--soft); font-size: .92rem; padding-left: 0; }
+  ul.small, .small ul { padding-left: 1.2rem; }
+  @media (max-width: 40rem) {
+    thead { position: absolute; clip-path: inset(50%); }
+    table, tbody, tr, caption { display: block; }
+    tr { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    td { padding: 0; border: 0; }
+    td:nth-child(3), td:nth-child(4), td:nth-child(5) { grid-column: 1 / -1; color: var(--soft); font-size: .92rem; }
+    td:nth-child(3)::before { content: "You pay first: "; }
+    td:nth-child(4)::before { content: "Parts: "; }
+    td:nth-child(5)::before { content: "Mode: "; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>How much does it cost to replace a person in a video with AI?</h1>
+<!-- page_answer -->
+<p class="lead">Replacing one whole person in a 10-second video with AI costs from <strong>$0.20</strong> (Viggle's API, for developers) to <strong>$4.75</strong> (oVideo) at about 720p; the cheapest website, with no code to write, is Artificial Studio at <strong>$0.55</strong>. <a href="https://twistavo.com">Twistavo</a> publishes this free calculator and is one of the 12 tools it compares: 10 seconds cost <strong>$3.99</strong> on Twistavo, and 10 of the 11 others are cheaper. Every price was read on the tool's own pages on December 31, 2026.</p>
+<!-- /page_answer -->
+
+<form id="ask">
+  <label>Length, in seconds <input type="number" id="seconds" min="1" max="3600" value="10" inputmode="numeric" required></label>
+  <label>People to replace
+    <select id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="10">6 to 10</option></select>
+  </label>
+  <label>Smallest size
+    <select id="resolution"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+  </label>
+  <fieldset>
+    <label><input type="checkbox" id="once"> No subscription</label>
+    <label><input type="checkbox" id="oneRun"> In one run, without cutting</label>
+    <label><input type="checkbox" id="website"> Websites only, no API</label>
+    <label><input type="checkbox" id="face"> Add face-only tools</label>
+  </fieldset>
+</form>
+
+<table>
+  <caption id="caption" aria-live="polite">One person in a 10-second video, cheapest first</caption>
+  <thead><tr><th scope="col">Tool, with its source</th><th scope="col">This video</th><th scope="col">You pay first</th><th scope="col">Parts</th><th scope="col">Mode</th></tr></thead>
+  <tbody id="rows">
+<!-- page_rows -->
+<tr><td><a href="https://docs.viggle.ai/v1/pricing">Viggle Remake (API)</a></td><td>$0.20</td><td>pay as you go</td><td>1</td><td>lite</td></tr>
+<tr><td><a href="https://www.artificialstudio.ai/create/character-replace-video">Artificial Studio</a></td><td>$0.55</td><td>$9, Starter, monthly</td><td>1</td><td>PixVerse Swap</td></tr>
+<tr><td><a href="https://www.pruna.ai/p-video-2-pro-replace">Pruna P-Video-2-Pro-Replace (API)</a></td><td>$1.00</td><td>pay as you go</td><td>1</td><td>768p</td></tr>
+<tr><td><a href="https://viggle.ai/tools/character-swap">Viggle Remake (website)</a></td><td>about $1.25</td><td>$9.99, Pro, monthly</td><td>1</td><td>Remake</td></tr>
+<tr><td><a href="https://ezcharacter.com/character-swap">EZ Character</a></td><td>$1.29</td><td>$5, 350-credit pack, once</td><td>not stated</td><td>Character Swap</td></tr>
+<tr><td><a href="https://magichour.ai/products/character-replace">Magic Hour Character Replace</a></td><td>$2.40</td><td>$10, 4,000-credit pack, once</td><td>1</td><td>MiniMax H3</td></tr>
+<tr><td><a href="https://easegen.ai/ai-character-swap-video">EaseGen</a></td><td>$2.83</td><td>$4.99, 300-credit pack, once</td><td>1</td><td>720p</td></tr>
+<tr><td><a href="https://www.revid.ai/tools/character-swap">Revid Character Swap</a></td><td>$2.93</td><td>$39, Growth, monthly</td><td>1</td><td>Base</td></tr>
+<tr><td><a href="https://coura.ai/ai-character-swap">Coura AI Character Swap</a></td><td>$2.97</td><td>$9.90, Basic, monthly</td><td>1</td><td>Character Swap</td></tr>
+<tr><td><a href="https://www.mindface.ai/pricing">Mindface Video Character Swap</a></td><td>$3.00</td><td>$5.99, 200-credit pack, once</td><td>1</td><td>Character Swap</td></tr>
+<tr><td><a href="https://eroq.ai/tools/ai-character-swap">eroq Replace Pro</a></td><td>$3.10</td><td>$9.99, Starter pack, once</td><td>1</td><td>768p</td></tr>
+<tr><td><a href="https://twistavo.com/scene-recast-credit-cost">Twistavo Scene Recast (ours)</a></td><td>$3.99</td><td>$3.99, Mini, monthly</td><td>1</td><td>Standard 720p</td></tr>
+<tr><td><a href="https://ovideo.io/resources/pricing">oVideo Put Yourself In</a></td><td>$4.75</td><td>$10, Starter, monthly</td><td>1</td><td>Standard</td></tr>
+<!-- /page_rows -->
+  </tbody>
+</table>
+<div id="left" class="small"></div>
+
+<h2>How to read it</h2>
+<p>“This video” is the share of a plan or pack that your video uses. “You pay first” is the whole purchase. “Parts” is the number of pieces the video must be cut into. A monthly plan renews until you cancel it. Prices are in US dollars, before tax, billed monthly.</p>
+<h2>What changes the price, tool by tool</h2>
+<!-- page_notes -->
+<ul class="small">
+<li>Viggle Remake (API): For developers. The rate depends on the mode, not on the number of people. New accounts get 100 free credits, worth $1.</li>
+<li>HeyGen Face Swap (API): For developers. States no longest clip for the API.</li>
+<li>Artificial Studio: PixVerse Swap replaces one person. For two to four people, MiniMax H3 Max Recast costs 60 credits a second and takes no single shot longer than 15 seconds.</li>
+<li>Magic Hour Face Swap Video: US prices. Changes the face only.</li>
+<li>Pruna P-Video-2-Pro-Replace (API): For developers. One or two people at the same price. 1080p is upscaled from 768p.</li>
+<li>Viggle Remake (website): Estimate. The website shows the credits before each job and states no rate; its own examples come to 1 credit a second (116 credits for 1 min 56 s). It states no limit on people; its example has five.</li>
+<li>EZ Character: States no longest clip. Its length setting goes from 1 to 20 seconds, so a longer video may have to be cut.</li>
+<li>Mindface Video Face Swap: Changes the face only. Paid in Telegram Stars or USDT; the dollar prices are the approximate ones on its page.</li>
+<li>Magic Hour Character Replace: US prices. Takes up to three people with MiniMax H3; the pages we read do not say whether that changes the price.</li>
+<li>EaseGen: 20 free credits at sign-up, enough for 2 seconds at 480p.</li>
+<li>Revid Character Swap: Output size not stated. Its Pro mode costs 36 credits a second and Ultra 45. The page shows $39 next to a struck-through $99.</li>
+<li>Coura AI Character Swap: Output size not stated. One continuous shot with one person.</li>
+<li>Mindface Video Character Swap: Paid in Telegram Stars or USDT; the dollar prices are the approximate ones on its page. 50 free credits a day cover one 5-second swap.</li>
+<li>eroq Replace Pro: Adds one 10-credit picture per person, counted once here. It cuts a pasted link of up to 60 seconds into renders by itself. The first top-up bonus on the Plus pack is not counted.</li>
+<li>Twistavo Scene Recast: Same price for 1 to 4 people. Only 3 of our 8 member runs over 30 seconds finished between October 13 and December 26, 2026; a run that fails gives its credits back.</li>
+<li>oVideo Put Yourself In: Sells extra credit packs to subscribers; their price is not on the pages we read.</li>
+</ul>
+<!-- /page_notes -->
+<p class="small">This is a comparison of prices, not of quality: nobody tested the results side by side. The data, the exact words of each page and the code are <a href="https://github.com/AZERIA-IT/replace-person-in-video-cost-calculator">on GitHub</a>, under the MIT licence.</p>
+</main>
+<script src="prices.js"></script>
+<script src="calculator.js"></script>
+<script>
+  const field = (id) => document.getElementById(id);
+  const cell = (row, content) => { const td = document.createElement('td'); td.append(content); row.append(td); };
+  const dollars = (n) => '$' + n.toFixed(2);
+  const plan = (n) => dollars(n).replace('.00', '');
+
+  function show() {
+    const seconds = Number(field('seconds').value);
+    if (!(seconds > 0 && seconds <= 3600)) return;
+    const ask = { seconds, people: Number(field('people').value), resolution: Number(field('resolution').value) };
+    for (const id of ['once', 'oneRun', 'website', 'face']) ask[id] = field(id).checked;
+    const { quotes, left_out } = SwapCost.compare(PRICES.tools, ask);
+
+    const rows = quotes.map((q) => {
+      const tool = PRICES.tools.find((t) => t.id === q.id);
+      const row = document.createElement('tr');
+      const link = document.createElement('a');
+      link.href = tool.proof.find((p) => p.about === 'rate').url;
+      link.textContent = q.tool;
+      cell(row, link);
+      cell(row, (q.estimate ? 'about ' : '') + dollars(q.clip_usd));
+      cell(row, q.purchase ? `${plan(q.purchase_usd)}, ${q.purchase}, ${q.purchase_kind === 'month' ? 'monthly' : 'once'}` : 'pay as you go');
+      cell(row, q.parts === null ? 'not stated' : String(q.parts));
+      cell(row, q.mode);
+      return row;
+    });
+    field('rows').replaceChildren(...rows);
+    const who = ask.people === 1 ? 'One person' : field('people').selectedOptions[0].textContent + ' people';
+    field('caption').textContent = quotes.length ? `${who} in a ${seconds}-second video, cheapest first` : 'No tool states all of this. Remove a condition.';
+
+    const title = document.createElement('p');
+    title.textContent = 'Left out:';
+    const ul = document.createElement('ul');
+    for (const t of left_out) { const li = document.createElement('li'); li.textContent = `${t.tool}: ${t.reason}`; ul.append(li); }
+    field('left').replaceChildren(...(left_out.length ? [title, ul] : []));
+  }
+
+  field('ask').addEventListener('input', show);
+  field('ask').addEventListener('submit', (event) => event.preventDefault());
+  show();
+</script>
+</body>
+</html>
