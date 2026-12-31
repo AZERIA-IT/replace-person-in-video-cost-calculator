@@ -75,7 +75,7 @@ A monthly plan renews until you cancel it. The two APIs are not in this table: V
 ## Which AI person swap charges by the second?
 
 <!-- dollars -->
-All 12 tools above do. 2 print a price in dollars per second: Viggle's API ($0.02 in lite, $0.05 in planner (default) and $0.10 in agent) and Pruna's API ($0.05 at 480p, $0.10 at 768p and $0.12 at 1080p). The others take credits, and a credit is not worth the same from one tool to the next.
+All 12 tools above do. Two print a price in dollars per second: Viggle's API ($0.02 in lite, $0.05 in planner (default) and $0.10 in agent) and Pruna's API ($0.05 at 480p, $0.10 at 768p and $0.12 at 1080p). The others take credits, and a credit is not worth the same from one tool to the next.
 <!-- /dollars -->
 
 <!-- second -->

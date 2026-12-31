@@ -104,7 +104,7 @@ const blocks = {
     const sold = [...makers(ask({ seconds: 10 }))].length;
     const apis = prices.tools.filter((t) => t.use === 'api' && t.replaces === 'person');
     const say = (t) => `${t.maker}'s API (${list(t.rates.map((r) => `${usd(r.usd_per_second)} ${r.mode.includes('p') && /^\d/.test(r.mode) ? 'at' : 'in'} ${r.mode}`))})`;
-    return `All ${sold} tools above do. ${apis.length} print a price in dollars per second: ${list(apis.map(say))}. The others take credits, and a credit is not worth the same from one tool to the next.`;
+    return `All ${sold} tools above do. ${['No', 'One', 'Two', 'Three', 'Four'][apis.length]} print a price in dollars per second: ${list(apis.map(say))}. The others take credits, and a credit is not worth the same from one tool to the next.`;
   },
 
   cheapest() {
