@@ -149,8 +149,8 @@ For a few seconds, yes, on the pages read the same day:
 - EZ Character makes a first clip of up to 5 seconds at 720p, without a card.
 - Magic Hour makes 3-second previews at 480p, three a day, without an account.
 - EaseGen gives 20 credits at sign-up, enough for 2 seconds at 480p, without a watermark.
-- Artificial Studio gives free credits every day, and says that most people run their first swaps on its $9 plan.
-- Twistavo and oVideo have no free video swap. The 40 free credits of eroq do not cover a render.
+- Not enough for a swap: the free plan of Artificial Studio shows 20 credits, and its shortest swap costs 30; eroq gives 40, and its shortest render costs 70 with the picture.
+- Twistavo and oVideo have no free video swap.
 
 ## How to use it
 
