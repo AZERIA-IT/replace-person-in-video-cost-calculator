@@ -13,18 +13,25 @@ const plan = (n) => usd(n).replace('.00', '');
 const count = (n) => n.toLocaleString('en-US');
 const longDate = new Date(`${prices.read_on}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const ask = (question) => compare(prices.tools, question).quotes;
-const price = (q) => (q ? (q.estimate ? 'about ' : '') + usd(q.clip_usd) : 'no');
+const price = (q) => (q.estimate ? 'about ' : '') + usd(q.clip_usd);
+const cell = (q) => (q ? (q.estimate ? '~' : '') + usd(q.clip_usd) : 'no');
 const list = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 const short = (id) => byId.get(id).name.replace(' (ours)', '');
 const maker = (q) => byId.get(q.id).maker;
 const rateSource = (id) => byId.get(id).proof.find((p) => p.about === 'rate').url;
-const host = (url) => new URL(url).hostname.replace('www.', '');
 // Tools are counted, not rows: Viggle sells the same swap by API and on its website.
 const makers = (quotes) => new Set(quotes.map(maker));
+// Short name: the maker, and how it is sold when that is not a website of its own.
+const twice = (name) => prices.tools.filter((t) => t.replaces === 'person' && t.maker === name).length > 1;
+function said(q) {
+  if (byId.get(q.id).use === 'api') return `${maker(q)} (API)`;
+  return twice(maker(q)) ? `${maker(q)} (website)` : maker(q);
+}
+const label = (q) => said(q) + (q.id === US ? ' (ours)' : '');
 
-function length(rate) {
+function clip(rate) {
   if (!rate.max_seconds) return 'not stated';
-  return rate.max_seconds > 120 ? `${rate.max_seconds / 60} min` : `${rate.max_seconds} s`;
+  return `${rate.min_seconds} to ${rate.max_seconds} s`;
 }
 
 // The rate used for ten seconds and one person, with the tool it belongs to.
@@ -60,18 +67,16 @@ const blocks = {
     const columns = [10, 30, 60, 120].map((seconds) => new Map(ask({ seconds }).map((q) => [q.id, q])));
     const rows = ask({ seconds: 10 }).map((q) => {
       const rate = basic(q);
-      const unit = rate.usd_per_second ? `${usd(rate.usd_per_second)}` : `${rate.credits_per_second} credit${rate.credits_per_second > 1 ? 's' : ''}`;
+      const unit = rate.usd_per_second ? usd(rate.usd_per_second) : `${rate.credits_per_second} credit${rate.credits_per_second > 1 ? 's' : ''}`;
       return [
-        byId.get(q.id).name,
-        ...columns.map((c) => price(c.get(q.id))),
-        q.estimate ? `about ${unit}` : unit,
-        rate.min_seconds ? `${rate.min_seconds} s` : 'not stated',
-        length(rate),
-        q.id === 'viggle-remake-web' ? 'no limit stated' : String(Math.max(...byId.get(q.id).rates.filter((r) => r.credits_per_second === rate.credits_per_second && r.usd_per_second === rate.usd_per_second).map((r) => r.max_people))),
-        `[${host(rateSource(q.id))}](${rateSource(q.id)}), ${prices.read_on}`,
+        `[${label(q)}](${rateSource(q.id)})`,
+        ...columns.map((c) => cell(c.get(q.id))),
+        q.estimate ? `~${unit}` : unit,
+        clip(rate),
+        q.estimate ? `${rate.max_people} or more` : rate.max_people > 1 ? `1 to ${rate.max_people}` : '1',
       ];
     });
-    return table(['Tool', '10 s', '30 s', '60 s', '120 s', 'Rate per second', 'Shortest bill', 'Longest clip', 'People at this rate', 'Source, read on'], rows);
+    return `Each name links to the official page that gives the rate, read on ${longDate}.\n\n${table(['Tool', '10 s', '30 s', '60 s', '120 s', 'Rate per second', 'Clip', 'People'], rows)}`;
   },
 
   notes() {
@@ -90,33 +95,53 @@ const blocks = {
         const tool = byId.get(q.id);
         const bought = tool.purchases.find((p) => p.name === q.purchase);
         const holds = Math.floor((bought.credits - (tool.credits_per_person || 0)) / basic(q).credits_per_second);
-        return [tool.name, plan(q.purchase_usd), q.purchase_kind === 'month' ? 'monthly plan' : 'single payment', `${count(bought.credits)} credits, ${holds} s`, usd(q.clip_usd)];
+        return [label(q), plan(q.purchase_usd), q.purchase_kind === 'month' ? 'monthly plan' : 'single payment', `${count(bought.credits)} credits, ${holds} s`, cell(q)];
       });
     return table(['Tool', 'First payment', 'Kind', 'What it holds', 'Share used by 10 s'], rows);
   },
 
+  dollars() {
+    const sold = [...makers(ask({ seconds: 10 }))].length;
+    const apis = prices.tools.filter((t) => t.use === 'api' && t.replaces === 'person');
+    const say = (t) => `${t.maker}'s API (${list(t.rates.map((r) => `${usd(r.usd_per_second)} ${r.mode.includes('p') && /^\d/.test(r.mode) ? 'at' : 'in'} ${r.mode}`))})`;
+    return `All ${sold} tools above do. ${apis.length} print a price in dollars per second: ${list(apis.map(say))}. The others take credits, and a credit is not worth the same from one tool to the next.`;
+  },
+
+  cheapest() {
+    const [api] = ask({ seconds: 10 }).filter((q) => byId.get(q.id).use === 'api');
+    const [site] = ask({ seconds: 10, website: true });
+    const [once] = ask({ seconds: 10, website: true, once: true });
+    const buys = (q) => byId.get(q.id).purchases.find((p) => p.name === q.purchase);
+    const holds = Math.floor(buys(once).credits / basic(once).credits_per_second);
+    return [
+      `- **If you can call an API:** ${maker(api)}, in ${api.mode} mode, at ${usd(perSecond(api))} a second.`,
+      `- **On a website:** ${maker(site)}, with ${site.mode}, at about $${perSecond(site).toFixed(3)} a second on its ${plan(site.purchase_usd)} monthly plan.`,
+      `- **On a website, without a subscription:** ${maker(once)}, ${plan(once.purchase_usd)} once for ${count(buys(once).credits)} credits, about ${holds} seconds.`,
+    ].join('\n');
+  },
+
   second() {
     const quotes = ask({ seconds: 10 }).filter((q) => q.purchase);
-    return `In dollars, on the purchase you need for 10 seconds, one second costs ${list(quotes.map((q) => `${q.estimate ? 'about ' : ''}$${perSecond(q).toFixed(3)} at ${short(q.id)}`))}.`;
+    return `In dollars, on the purchase you need for 10 seconds, one second costs ${list(quotes.map((q) => `${q.estimate ? 'about ' : ''}$${perSecond(q).toFixed(3)} at ${said(q)}`))}.`;
   },
 
   fifteen() {
     const quotes = ask({ seconds: 15 });
     const ours = quotes.find((q) => q.id === US);
     return (
-      `Between ${usd(quotes[0].clip_usd)} and ${usd(quotes.at(-1).clip_usd)} for one person at about 720p. Cheapest first: ${list(quotes.map((q) => `${short(q.id)} ${price(q)}`))}. ` +
+      `Between ${usd(quotes[0].clip_usd)} and ${usd(quotes.at(-1).clip_usd)} for one person at about 720p. Cheapest first: ${list(quotes.map((q) => `${said(q)} ${price(q)}`))}. ` +
       `On Twistavo, 15 seconds use ${ours.credits} credits, or ${usd(ours.clip_usd)} of the ${plan(ours.purchase_usd)} ${ours.purchase} plan.`
     );
   },
 
   people() {
     const cells = [[2, 10], [3, 10], [4, 10], [4, 60]].map(([people, seconds]) => new Map(ask({ people, seconds }).map((q) => [q.id, q])));
-    const rows = [...cells[0].values()].map((q) => [byId.get(q.id).name, ...cells.map((c) => price(c.get(q.id)))]);
+    const rows = [...cells[0].values()].map((q) => [label(q), ...cells.map((c) => cell(c.get(q.id)))]);
     return table(['Tool', '2 people, 10 s', '3 people, 10 s', '4 people, 10 s', '4 people, 60 s'], rows);
   },
 
   onerun() {
-    const say = (seconds) => list(ask({ seconds, oneRun: true }).map((q) => `${short(q.id)} ${price(q)}${q.mode === 'agent' ? ' in agent mode' : ''}`));
+    const say = (seconds) => list(ask({ seconds, oneRun: true }).map((q) => `${said(q)} ${price(q)}${q.mode === 'agent' ? ' in agent mode' : ''}`));
     return `- 60 seconds in one run: ${say(60)}.\n- 120 seconds in one run: ${say(120)}.`;
   },
 
@@ -137,7 +162,7 @@ const blocks = {
     return ask({ seconds: 10 })
       .map((q) => {
         const first = q.purchase ? `${plan(q.purchase_usd)}, ${q.purchase}${q.purchase_kind === 'month' ? ', monthly' : ', once'}` : 'pay as you go';
-        return `<tr><td><a href="${rateSource(q.id)}">${byId.get(q.id).name}</a></td><td>${price(q)}</td><td>${first}</td><td>${q.parts === null ? 'not stated' : q.parts}</td><td>${q.mode}</td></tr>`;
+        return `<tr><td><a href="${rateSource(q.id)}">${byId.get(q.id).name}</a></td><td>${cell(q)}</td><td>${first}</td><td>${q.parts === null ? 'not stated' : q.parts}</td><td>${q.mode}</td></tr>`;
       })
       .join('\n');
   },

@@ -73,7 +73,7 @@
 <tr><td><a href="https://docs.viggle.ai/v1/pricing">Viggle Remake (API)</a></td><td>$0.20</td><td>pay as you go</td><td>1</td><td>lite</td></tr>
 <tr><td><a href="https://www.artificialstudio.ai/create/character-replace-video">Artificial Studio</a></td><td>$0.55</td><td>$9, Starter, monthly</td><td>1</td><td>PixVerse Swap</td></tr>
 <tr><td><a href="https://www.pruna.ai/p-video-2-pro-replace">Pruna P-Video-2-Pro-Replace (API)</a></td><td>$1.00</td><td>pay as you go</td><td>1</td><td>768p</td></tr>
-<tr><td><a href="https://viggle.ai/tools/character-swap">Viggle Remake (website)</a></td><td>about $1.25</td><td>$9.99, Pro, monthly</td><td>1</td><td>Remake</td></tr>
+<tr><td><a href="https://viggle.ai/tools/character-swap">Viggle Remake (website)</a></td><td>~$1.25</td><td>$9.99, Pro, monthly</td><td>1</td><td>Remake</td></tr>
 <tr><td><a href="https://ezcharacter.com/character-swap">EZ Character</a></td><td>$1.29</td><td>$5, 350-credit pack, once</td><td>not stated</td><td>Character Swap</td></tr>
 <tr><td><a href="https://magichour.ai/products/character-replace">Magic Hour Character Replace</a></td><td>$2.40</td><td>$10, 4,000-credit pack, once</td><td>1</td><td>MiniMax H3</td></tr>
 <tr><td><a href="https://easegen.ai/ai-character-swap-video">EaseGen</a></td><td>$2.83</td><td>$4.99, 300-credit pack, once</td><td>1</td><td>720p</td></tr>
@@ -89,7 +89,7 @@
 <div id="left" class="small"></div>
 
 <h2>How to read it</h2>
-<p>“This video” is the share of a plan or pack that your video uses. “You pay first” is the whole purchase. “Parts” is the number of pieces the video must be cut into. A monthly plan renews until you cancel it. Prices are in US dollars, before tax, billed monthly.</p>
+<p>“This video” is the share of a plan or pack that your video uses. “You pay first” is the whole purchase. “Parts” is the number of pieces the video must be cut into. “~” marks an estimate. A monthly plan renews until you cancel it. Prices are in US dollars, before tax, billed monthly.</p>
 <h2>What changes the price, tool by tool</h2>
 <!-- page_notes -->
 <ul class="small">
@@ -135,7 +135,7 @@
       link.href = tool.proof.find((p) => p.about === 'rate').url;
       link.textContent = q.tool;
       cell(row, link);
-      cell(row, (q.estimate ? 'about ' : '') + dollars(q.clip_usd));
+      cell(row, (q.estimate ? '~' : '') + dollars(q.clip_usd));
       cell(row, q.purchase ? `${plan(q.purchase_usd)}, ${q.purchase}, ${q.purchase_kind === 'month' ? 'monthly' : 'once'}` : 'pay as you go');
       cell(row, q.parts === null ? 'not stated' : String(q.parts));
       cell(row, q.mode);

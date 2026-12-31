@@ -11,24 +11,26 @@ Replacing one whole person in a 10-second video with AI costs from **$0.20** (Vi
 One whole person replaced, at about 720p, in US dollars before tax. Cheapest 10-second price first.
 
 <!-- lengths -->
-| Tool | 10 s | 30 s | 60 s | 120 s | Rate per second | Shortest bill | Longest clip | People at this rate | Source, read on |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Viggle Remake (API) | $0.20 | $0.60 | $1.20 | $2.40 | $0.02 | 4 s | 45 s | 4 | [docs.viggle.ai](https://docs.viggle.ai/v1/pricing), 2026-12-31 |
-| Artificial Studio | $0.55 | $1.66 | $3.32 | $6.65 | 8 credits | 5 s | 30 s | 1 | [artificialstudio.ai](https://www.artificialstudio.ai/create/character-replace-video), 2026-12-31 |
-| Pruna P-Video-2-Pro-Replace (API) | $1.00 | $3.00 | $6.00 | $12.00 | $0.10 | 1 s | 120 s | 2 | [pruna.ai](https://www.pruna.ai/p-video-2-pro-replace), 2026-12-31 |
-| Viggle Remake (website) | about $1.25 | about $3.75 | about $7.49 | about $11.99 | about 1 credit | 5 s | 5 min | no limit stated | [viggle.ai](https://viggle.ai/tools/character-swap), 2026-12-31 |
-| EZ Character | $1.29 | $3.86 | $5.40 | $10.80 | 9 credits | not stated | not stated | 3 | [ezcharacter.com](https://ezcharacter.com/character-swap), 2026-12-31 |
-| Magic Hour Character Replace | $2.40 | $7.20 | $9.12 | $18.24 | 96 credits | 3 s | 30 s | 1 | [magichour.ai](https://magichour.ai/products/character-replace), 2026-12-31 |
-| EaseGen | $2.83 | $4.58 | $6.79 | $12.24 | 17 credits | 2 s | 30 s | 1 | [easegen.ai](https://easegen.ai/ai-character-swap-video), 2026-12-31 |
-| Revid Character Swap | $2.93 | $8.78 | $17.55 | $35.10 | 15 credits | 2 s | 120 s | 4 | [revid.ai](https://www.revid.ai/tools/character-swap), 2026-12-31 |
-| Coura AI Character Swap | $2.97 | $8.91 | $13.46 | $26.91 | 30 credits | 3 s | 15 s | 1 | [coura.ai](https://coura.ai/ai-character-swap), 2026-12-31 |
-| Mindface Video Character Swap | $3.00 | $5.65 | $10.90 | $20.00 | 10 credits | 5 s | 15 s | 1 | [mindface.ai](https://www.mindface.ai/pricing), 2026-12-31 |
-| eroq Replace Pro | $3.10 | $9.09 | $16.45 | $29.48 | 30 credits | 2 s | 10 s | 4 | [eroq.ai](https://eroq.ai/tools/ai-character-swap), 2026-12-31 |
-| Twistavo Scene Recast (ours) | $3.99 | $6.75 | $13.50 | $25.53 | 18 credits | 4 s | 120 s | 4 | [twistavo.com](https://twistavo.com/scene-recast-credit-cost), 2026-12-31 |
-| oVideo Put Yourself In | $4.75 | $11.40 | $22.80 | $39.09 | 19 credits | 3 s | 15 s | 1 | [ovideo.io](https://ovideo.io/resources/pricing), 2026-12-31 |
+Each name links to the official page that gives the rate, read on December 31, 2026.
+
+| Tool | 10 s | 30 s | 60 s | 120 s | Rate per second | Clip | People |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Viggle (API)](https://docs.viggle.ai/v1/pricing) | $0.20 | $0.60 | $1.20 | $2.40 | $0.02 | 4 to 45 s | 1 to 4 |
+| [Artificial Studio](https://www.artificialstudio.ai/create/character-replace-video) | $0.55 | $1.66 | $3.32 | $6.65 | 8 credits | 5 to 30 s | 1 |
+| [Pruna (API)](https://www.pruna.ai/p-video-2-pro-replace) | $1.00 | $3.00 | $6.00 | $12.00 | $0.10 | 1 to 120 s | 1 to 2 |
+| [Viggle (website)](https://viggle.ai/tools/character-swap) | ~$1.25 | ~$3.75 | ~$7.49 | ~$11.99 | ~1 credit | 5 to 300 s | 5 or more |
+| [EZ Character](https://ezcharacter.com/character-swap) | $1.29 | $3.86 | $5.40 | $10.80 | 9 credits | not stated | 1 to 3 |
+| [Magic Hour](https://magichour.ai/products/character-replace) | $2.40 | $7.20 | $9.12 | $18.24 | 96 credits | 3 to 30 s | 1 |
+| [EaseGen](https://easegen.ai/ai-character-swap-video) | $2.83 | $4.58 | $6.79 | $12.24 | 17 credits | 2 to 30 s | 1 |
+| [Revid](https://www.revid.ai/tools/character-swap) | $2.93 | $8.78 | $17.55 | $35.10 | 15 credits | 2 to 120 s | 1 to 4 |
+| [Coura](https://coura.ai/ai-character-swap) | $2.97 | $8.91 | $13.46 | $26.91 | 30 credits | 3 to 15 s | 1 |
+| [Mindface](https://www.mindface.ai/pricing) | $3.00 | $5.65 | $10.90 | $20.00 | 10 credits | 5 to 15 s | 1 |
+| [eroq](https://eroq.ai/tools/ai-character-swap) | $3.10 | $9.09 | $16.45 | $29.48 | 30 credits | 2 to 10 s | 1 to 4 |
+| [Twistavo (ours)](https://twistavo.com/scene-recast-credit-cost) | $3.99 | $6.75 | $13.50 | $25.53 | 18 credits | 4 to 120 s | 1 to 4 |
+| [oVideo](https://ovideo.io/resources/pricing) | $4.75 | $11.40 | $22.80 | $39.09 | 19 credits | 3 to 15 s | 1 |
 <!-- /lengths -->
 
-The price is the share of a purchase that the video uses, not what you pay the first time: that is in the next table. A video longer than the longest clip has to be cut, and the price is the total of its parts.
+The price is the share of a purchase that the video uses, not what you pay the first time: that is in the next table. "Clip" is the shortest and the longest video in one run. A longer video has to be cut, and the price is the total of its parts; a shorter one is billed at the minimum. "~" marks an estimate.
 
 What changes the price, tool by tool:
 
@@ -55,40 +57,44 @@ If you need a single 10-second clip, the first payment matters more than the rat
 <!-- first -->
 | Tool | First payment | Kind | What it holds | Share used by 10 s |
 | --- | --- | --- | --- | --- |
-| Twistavo Scene Recast (ours) | $3.99 | monthly plan | 180 credits, 10 s | $3.99 |
+| Twistavo (ours) | $3.99 | monthly plan | 180 credits, 10 s | $3.99 |
 | EaseGen | $4.99 | single payment | 300 credits, 17 s | $2.83 |
 | EZ Character | $5 | single payment | 350 credits, 38 s | $1.29 |
-| Mindface Video Character Swap | $5.99 | single payment | 200 credits, 20 s | $3.00 |
+| Mindface | $5.99 | single payment | 200 credits, 20 s | $3.00 |
 | Artificial Studio | $9 | monthly plan | 1,300 credits, 162 s | $0.55 |
-| Coura AI Character Swap | $9.90 | monthly plan | 1,000 credits, 33 s | $2.97 |
-| Viggle Remake (website) | $9.99 | monthly plan | 80 credits, 80 s | $1.25 |
-| eroq Replace Pro | $9.99 | single payment | 1,000 credits, 33 s | $3.10 |
-| Magic Hour Character Replace | $10 | single payment | 4,000 credits, 41 s | $2.40 |
-| oVideo Put Yourself In | $10 | monthly plan | 400 credits, 21 s | $4.75 |
-| Revid Character Swap | $39 | monthly plan | 2,000 credits, 133 s | $2.93 |
+| Coura | $9.90 | monthly plan | 1,000 credits, 33 s | $2.97 |
+| Viggle (website) | $9.99 | monthly plan | 80 credits, 80 s | ~$1.25 |
+| eroq | $9.99 | single payment | 1,000 credits, 33 s | $3.10 |
+| Magic Hour | $10 | single payment | 4,000 credits, 41 s | $2.40 |
+| oVideo | $10 | monthly plan | 400 credits, 21 s | $4.75 |
+| Revid | $39 | monthly plan | 2,000 credits, 133 s | $2.93 |
 <!-- /first -->
 
 A monthly plan renews until you cancel it. The two APIs are not in this table: Viggle and Pruna bill them by the second, without a plan, and Viggle's 100 free credits cover a first 50 seconds in `lite` mode.
 
 ## Which AI person swap charges by the second?
 
-All 12 tools above do. Two print a price in dollars: Viggle's API ($0.02, $0.05 or $0.10 a second, by mode) and Pruna's API ($0.05 at 480p, $0.10 at 768p, $0.12 at 1080p). The others take credits, and a credit is not worth the same from one tool to the next.
+<!-- dollars -->
+All 12 tools above do. 2 print a price in dollars per second: Viggle's API ($0.02 in lite, $0.05 in planner (default) and $0.10 in agent) and Pruna's API ($0.05 at 480p, $0.10 at 768p and $0.12 at 1080p). The others take credits, and a credit is not worth the same from one tool to the next.
+<!-- /dollars -->
 
 <!-- second -->
-In dollars, on the purchase you need for 10 seconds, one second costs $0.055 at Artificial Studio, about $0.125 at Viggle Remake (website), $0.129 at EZ Character, $0.240 at Magic Hour Character Replace, $0.283 at EaseGen, $0.293 at Revid Character Swap, $0.297 at Coura AI Character Swap, $0.300 at Mindface Video Character Swap, $0.300 at eroq Replace Pro, $0.399 at Twistavo Scene Recast and $0.475 at oVideo Put Yourself In.
+In dollars, on the purchase you need for 10 seconds, one second costs $0.055 at Artificial Studio, about $0.125 at Viggle (website), $0.129 at EZ Character, $0.240 at Magic Hour, $0.283 at EaseGen, $0.293 at Revid, $0.297 at Coura, $0.300 at Mindface, $0.300 at eroq, $0.399 at Twistavo and $0.475 at oVideo.
 <!-- /second -->
 
 ## How much does it cost to replace a person in a 15-second video?
 
 <!-- fifteen -->
-Between $0.30 and $7.13 for one person at about 720p. Cheapest first: Viggle Remake (API) $0.30, Artificial Studio $0.83, Pruna P-Video-2-Pro-Replace (API) $1.50, Viggle Remake (website) about $1.87, EZ Character $1.93, Magic Hour Character Replace $3.60, EaseGen $4.24, Revid Character Swap $4.39, Coura AI Character Swap $4.46, Mindface Video Character Swap $4.49, eroq Replace Pro $4.60, Twistavo Scene Recast $4.86 and oVideo Put Yourself In $7.13. On Twistavo, 15 seconds use 270 credits, or $4.86 of the $9 Basic plan.
+Between $0.30 and $7.13 for one person at about 720p. Cheapest first: Viggle (API) $0.30, Artificial Studio $0.83, Pruna (API) $1.50, Viggle (website) about $1.87, EZ Character $1.93, Magic Hour $3.60, EaseGen $4.24, Revid $4.39, Coura $4.46, Mindface $4.49, eroq $4.60, Twistavo $4.86 and oVideo $7.13. On Twistavo, 15 seconds use 270 credits, or $4.86 of the $9 Basic plan.
 <!-- /fifteen -->
 
 ## Which tool replaces a whole person, not only the face, for the lowest price?
 
-- **If you can call an API:** Viggle Remake in its `lite` mode, $0.02 a second.
-- **On a website:** Artificial Studio with PixVerse Swap, about $0.055 a second on its $9 monthly plan.
-- **Without a subscription:** EZ Character, $5 once for 350 credits, about 38 seconds.
+<!-- cheapest -->
+- **If you can call an API:** Viggle, in lite mode, at $0.02 a second.
+- **On a website:** Artificial Studio, with PixVerse Swap, at about $0.055 a second on its $9 monthly plan.
+- **On a website, without a subscription:** EZ Character, $5 once for 350 credits, about 38 seconds.
+<!-- /cheapest -->
 
 A face swap is another job: the hair, body and clothes stay those of the person filmed.
 
@@ -103,15 +109,15 @@ At most of these tools the price does not change with the number of people. eroq
 <!-- people -->
 | Tool | 2 people, 10 s | 3 people, 10 s | 4 people, 10 s | 4 people, 60 s |
 | --- | --- | --- | --- | --- |
-| Viggle Remake (API) | $0.20 | $0.20 | $0.20 | $1.20 |
-| Pruna P-Video-2-Pro-Replace (API) | $1.00 | no | no | no |
-| Viggle Remake (website) | about $1.25 | about $1.25 | about $1.25 | about $7.49 |
+| Viggle (API) | $0.20 | $0.20 | $0.20 | $1.20 |
+| Pruna (API) | $1.00 | no | no | no |
+| Viggle (website) | ~$1.25 | ~$1.25 | ~$1.25 | ~$7.49 |
 | EZ Character | $1.29 | $1.29 | no | no |
-| Revid Character Swap | $2.93 | $2.93 | $2.93 | $17.55 |
-| eroq Replace Pro | $3.20 | $3.30 | $3.40 | $16.72 |
-| Twistavo Scene Recast (ours) | $3.99 | $3.99 | $3.99 | $13.50 |
+| Revid | $2.93 | $2.93 | $2.93 | $17.55 |
+| eroq | $3.20 | $3.30 | $3.40 | $16.72 |
+| Twistavo (ours) | $3.99 | $3.99 | $3.99 | $13.50 |
 | Artificial Studio | $4.15 | $4.15 | $4.15 | $24.00 |
-| oVideo Put Yourself In | $7.25 | $7.25 | $7.25 | $34.80 |
+| oVideo | $7.25 | $7.25 | $7.25 | $34.80 |
 <!-- /people -->
 
 For five people, Viggle does it by API and on its website. From six to ten, only its API states it, in `agent` mode.
@@ -121,8 +127,8 @@ For five people, Viggle does it by API and on its website. From six to ten, only
 You upload one file and get one file back, even if the tool works shot by shot.
 
 <!-- onerun -->
-- 60 seconds in one run: Viggle Remake (API) $6.00 in agent mode, Pruna P-Video-2-Pro-Replace (API) $6.00, Viggle Remake (website) about $7.49, Twistavo Scene Recast $13.50 and Revid Character Swap $17.55.
-- 120 seconds in one run: Viggle Remake (website) about $11.99, Pruna P-Video-2-Pro-Replace (API) $12.00, Twistavo Scene Recast $25.53 and Revid Character Swap $35.10.
+- 60 seconds in one run: Viggle (API) $6.00 in agent mode, Pruna (API) $6.00, Viggle (website) about $7.49, Twistavo $13.50 and Revid $17.55.
+- 120 seconds in one run: Viggle (website) about $11.99, Pruna (API) $12.00, Twistavo $25.53 and Revid $35.10.
 <!-- /onerun -->
 
 Viggle's website goes up to 5 minutes. eroq cuts a pasted link of up to 60 seconds into renders of 10 seconds by itself. A stated length is not a promise: at Twistavo, only 3 of 8 member runs over 30 seconds finished between October 13 and December 26, 2026. A run that fails gives its credits back.
