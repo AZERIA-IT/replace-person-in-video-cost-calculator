@@ -1,7 +1,7 @@
 # How much does it cost to replace a person in a video with AI?
 
 <!-- answer -->
-Replacing one whole person in a 10-second video with AI costs from **$0.20** (Viggle's API, for developers) to **$4.75** (oVideo) at about 720p. On a website, with no code to write, the cheapest printed rate is that of Artificial Studio, **$0.55**; Viggle's website prints no rate and comes to about $0.50 in its own tests. [Twistavo](https://twistavo.com) publishes this free calculator and is one of the 12 tools it compares: 10 seconds cost **$3.99** on Twistavo, and 10 of the 11 others are cheaper. Every price was read on the tool's own pages on December 31, 2026.
+Replacing one whole person in a 10-second video with AI costs from **$0.20** (Viggle's API, for developers) to **$4.75** (oVideo) at about 720p. On a website, with no code to write, the cheapest printed rate is that of Artificial Studio, **$0.55**; Viggle's website prints no rate and comes to about $0.50 in its own tests. [Twistavo](https://twistavo.com) publishes this free calculator and is one of the 12 tools it compares: 10 seconds cost **$3.99** on Twistavo, and 10 of the 11 others are cheaper. Every price was read on the tool's own pages on January 1, 2027.
 <!-- /answer -->
 
 **[Open the calculator](https://azeria-it.github.io/replace-person-in-video-cost-calculator/)**, or run `node cost.js 15`. No account, no dependency, MIT licence. The cheapest tool comes first, whoever makes it.
@@ -11,7 +11,7 @@ Replacing one whole person in a 10-second video with AI costs from **$0.20** (Vi
 One whole person replaced, at about 720p, in US dollars before tax. Cheapest 10-second price first.
 
 <!-- lengths -->
-Each name links to the official page that gives the rate, read on December 31, 2026.
+Each name links to the official page that gives the rate, read on January 1, 2027.
 
 | Tool | 10 s | 30 s | 60 s | 120 s | Rate per second | Longest clip | Most people |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ Each name links to the official page that gives the rate, read on December 31, 2
 | [Pruna (API)](https://docs.api.pruna.ai/guides/models/p-video-replace) | $0.30 | $0.90 | $1.80 | $3.60 | $0.03 | 120 s | 3 |
 | [Viggle (website)](https://viggle.ai/tools/character-swap) | ~$0.50 | ~$1.50 | ~$3.00 | ~$5.99 | ~0.4 credit | 300 s | 8 |
 | [Artificial Studio](https://www.artificialstudio.ai/create/character-replace-video) | $0.55 | $1.66 | $3.32 | $6.65 | 8 credits | 30 s | 4 |
+| [EaseGen](https://easegen.ai/ai-character-swap-video) | $0.67 | $2.00 | $3.99 | $4.32 | 4 credits | 30 s | 1 |
 | [EZ Character](https://ezcharacter.com/character-swap) | $1.29 | $3.86 | $5.40 | $10.80 | 9 credits | not stated | 3 |
 | [Magic Hour](https://magichour.ai/products/character-replace) | $2.40 | $7.20 | $9.12 | $18.24 | 96 credits | 60 s | 3 |
-| [EaseGen](https://easegen.ai/ai-character-swap-video) | $2.83 | $4.58 | $6.79 | $12.24 | 17 credits | 30 s | 1 |
 | [Revid](https://www.revid.ai/tools/character-swap) | $2.93 | $8.78 | $17.55 | $35.10 | 15 credits | 120 s | 4 |
 | [Coura](https://coura.ai/ai-character-swap) | $2.97 | $8.91 | $13.46 | $26.91 | 30 credits | 15 s | 1 |
 | [Mindface](https://www.mindface.ai/pricing) | $3.00 | $5.65 | $10.90 | $20.00 | 10 credits | 15 s | 1 |
@@ -39,9 +39,9 @@ What changes the price, tool by tool:
 - Pruna (API): For developers. P-Video-Replace is its faster and cheaper model, for one to three people, and states no longest clip. Pruna advises P-Video-2-Pro-Replace for new work: one or two people, 1 to 120 seconds, $0.10 a second at 768p.
 - Viggle (website): Estimates. The website shows the credits before each job and prints no rate; these come from the tests on its own page. One person: Mix V5, 2 credits for 6 seconds and 6 credits for 15 seconds. Several people, or one long run: Remake, 1 credit a second (116 credits for 1 min 56 s with five people). Mix V5 also takes up to five people: a clip of 6 to 8 seconds with two cost 4 credits.
 - Artificial Studio: PixVerse Swap replaces one person. For two to four people, MiniMax H3 Max Recast costs 60 credits a second and takes no single shot longer than 15 seconds. Sells extra credit packs to subscribers.
+- EaseGen: 20 free credits at sign-up, enough for 5 seconds. 720p is the only output size.
 - EZ Character: States no longest clip. Its length setting goes from 1 to 20 seconds, so a longer video may have to be cut.
 - Magic Hour Character Replace: US prices. Its website takes 3 to 30 seconds; its API takes up to 60 with Wan Animate, at the same rate. Up to three people with MiniMax H3; the pages we read do not say whether that changes the price.
-- EaseGen: 20 free credits at sign-up, enough for 2 seconds at 480p.
 - Revid Character Swap: Output size not stated. Its Pro mode costs 36 credits a second and Ultra 45. The page shows $39 next to a struck-through $99. Elite is offered to subscribers. One-time packs start at $49, but a paid plan is needed to download a video.
 - Coura AI Character Swap: Output size not stated. One continuous shot with one person.
 - Mindface Video Character Swap: Paid in Telegram Stars or USDT; the dollar prices are the approximate ones on its page. 50 free credits a day cover one 5-second swap.
@@ -62,7 +62,7 @@ What you pay first for one 10-second clip, lowest first:
 | Tool | First payment | Kind | What it holds | Share used by 10 s |
 | --- | --- | --- | --- | --- |
 | Twistavo (ours) | $3.99 | monthly plan | 180 credits, 10 s | $3.99 |
-| EaseGen | $4.99 | single payment | 300 credits, 17 s | $2.83 |
+| EaseGen | $4.99 | single payment | 300 credits, 75 s | $0.67 |
 | EZ Character | $5 | single payment | 350 credits, 38 s | $1.29 |
 | Mindface | $5.99 | single payment | 200 credits, 20 s | $3.00 |
 | Artificial Studio | $9 | monthly plan | 1,300 credits, 162 s | $0.55 |
@@ -83,13 +83,13 @@ All 12 tools above do. Two print a price in dollars per second: Viggle's API ($0
 <!-- /dollars -->
 
 <!-- second -->
-In dollars, on the purchase you need for 10 seconds, one second costs about $0.050 at Viggle (website), $0.055 at Artificial Studio, $0.129 at EZ Character, $0.240 at Magic Hour, $0.283 at EaseGen, $0.293 at Revid, $0.297 at Coura, $0.300 at Mindface, $0.300 at eroq, $0.399 at Twistavo and $0.475 at oVideo.
+In dollars, on the purchase you need for 10 seconds, one second costs about $0.050 at Viggle (website), $0.055 at Artificial Studio, $0.067 at EaseGen, $0.129 at EZ Character, $0.240 at Magic Hour, $0.293 at Revid, $0.297 at Coura, $0.300 at Mindface, $0.300 at eroq, $0.399 at Twistavo and $0.475 at oVideo.
 <!-- /second -->
 
 ## How much does it cost to replace a person in a 15-second video?
 
 <!-- fifteen -->
-Between $0.30 and $7.13 for one person at about 720p. Cheapest first: Viggle (API) $0.30, Pruna (API) $0.45, Viggle (website) about $0.75, Artificial Studio $0.83, EZ Character $1.93, Magic Hour $3.60, EaseGen $4.24, Revid $4.39, Coura $4.46, Mindface $4.49, eroq $4.60, Twistavo $4.86 and oVideo $7.13. On Twistavo, 15 seconds use 270 credits, or $4.86 of the $9 Basic plan.
+Between $0.30 and $7.13 for one person at about 720p. Cheapest first: Viggle (API) $0.30, Pruna (API) $0.45, Viggle (website) about $0.75, Artificial Studio $0.83, EaseGen $1.00, EZ Character $1.93, Magic Hour $3.60, Revid $4.39, Coura $4.46, Mindface $4.49, eroq $4.60, Twistavo $4.86 and oVideo $7.13. On Twistavo, 15 seconds use 270 credits, or $4.86 of the $9 Basic plan.
 <!-- /fifteen -->
 
 ## Which tool replaces a whole person, not only the face, for the lowest price?
@@ -97,7 +97,7 @@ Between $0.30 and $7.13 for one person at about 720p. Cheapest first: Viggle (AP
 <!-- cheapest -->
 - **If you can call an API:** Viggle, in lite mode, at $0.02 a second.
 - **On a website:** Artificial Studio, with PixVerse Swap, at about $0.055 a second on its $9 monthly plan. Viggle's Mix V5 may cost a little less, but its website prints no rate.
-- **On a website, without a subscription:** EZ Character, $5 once for 350 credits, about 38 seconds.
+- **On a website, without a subscription:** EaseGen, $4.99 once for 300 credits, about 75 seconds.
 <!-- /cheapest -->
 
 A face swap is another job: the hair, body and clothes stay those of the person filmed.
@@ -148,7 +148,7 @@ For a few seconds, yes, on the pages read the same day:
 - Mindface gives 50 credits a day, enough for one 5-second swap at 720p, without a watermark.
 - EZ Character makes a first clip of up to 5 seconds at 720p, without a card.
 - Magic Hour makes 3-second previews at 480p, three a day, without an account.
-- EaseGen gives 20 credits at sign-up, enough for 2 seconds at 480p, without a watermark.
+- EaseGen gives 20 credits at sign-up, enough for 5 seconds at 720p, without a watermark.
 - Not enough for a swap: the free plan of Artificial Studio shows 20 credits, and its shortest swap costs 30; eroq gives 40, and its shortest render costs 70 with the picture.
 - Twistavo and oVideo have no free video swap.
 
@@ -203,6 +203,8 @@ Only use photos and videos of people who said yes.
 A price is wrong or a tool is missing? Open an issue with the address of the official page.
 
 ## Corrections
+
+**January 1, 2027, prices of the new year.** We read every price again. One tool changed: EaseGen now costs 4 credits a second at 720p, instead of 17, so 10 seconds cost $0.67 instead of $2.83. It takes clips of 4 to 30 seconds and no longer offers 480p and 580p.
 
 **December 31, 2026, second reading of every page.** The first version was unfair to four tools:
 

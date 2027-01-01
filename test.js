@@ -37,8 +37,9 @@ test('gives the examples the tools publish themselves', () => {
   assert.equal(quote('coura', { seconds: 5 }).credits, 150);
   // oVideo: "A 10 second Standard video at 720p is 190 credits"
   assert.equal(quote('ovideo', { seconds: 10 }).credits, 190);
-  // EaseGen: "trimming a 2-second test clip costs 18 credits"
-  assert.equal(quote('easegen', { seconds: 2, resolution: 480 }).credits, 18);
+  // EaseGen: "720p HD — 4 credits/s (4s = 16 credits, 5s = 20 credits)"
+  assert.equal(quote('easegen', { seconds: 4 }).credits, 16);
+  assert.equal(quote('easegen', { seconds: 5 }).credits, 20);
   // eroq: 300 credits for a 10-second clip, plus one 10-credit picture per person
   assert.equal(quote('eroq', { seconds: 10, people: 2 }).credits, 320);
   // Twistavo: "$13.50 for a 60-second clip in Standard 720p on Starter [...] 1,080 credits"
